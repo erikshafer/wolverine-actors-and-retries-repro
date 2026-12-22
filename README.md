@@ -2,10 +2,10 @@
 
 **TL;DR:** This repository reproduces four gaps in Wolverine 7.3.0. They turned up while building [CritterCabs](https://github.com/erikshafer/CritterCabs), a reference project for the Critter Stack.
 
-1. **[`src/OnCommitFailed`](src/OnCommitFailed)**: an `OnCommitFailed` method on a saga or an actor never runs, and nothing says so. *Issue: link to come.*
-2. **[`src/MultipliedRetries`](src/MultipliedRetries)**: one application-wide `RetryTimes(2)` runs the work 9 times, not 3, when an HTTP endpoint relays with `InvokeAsync()`. *Issue: link to come.*
-3. **[`src/ShareClockReminders`](src/ShareClockReminders)**: `WhenTimePasses` returns before an actor's reminder is handled when the host calls `ShareClock()`. *Issue: link to come.*
-4. **[`src/ResetReminders`](src/ResetReminders)**: after `WolverineSpec.ResetAsync()`, an actor's reminder from the specification before still fires. *Issue: link to come.*
+1. **[`src/OnCommitFailed`](src/OnCommitFailed)**: an `OnCommitFailed` method on a saga or an actor never runs, and nothing says so. *Issue: [JasperFx/wolverine#6898](https://github.com/JasperFx/wolverine/issues/6898).*
+2. **[`src/MultipliedRetries`](src/MultipliedRetries)**: one application-wide `RetryTimes(2)` runs the work 9 times, not 3, when an HTTP endpoint relays with `InvokeAsync()`. *Issue: [JasperFx/wolverine#6899](https://github.com/JasperFx/wolverine/issues/6899).*
+3. **[`src/ShareClockReminders`](src/ShareClockReminders)**: `WhenTimePasses` returns before an actor's reminder is handled when the host calls `ShareClock()`. *Issue: [JasperFx/wolverine#6900](https://github.com/JasperFx/wolverine/issues/6900).*
+4. **[`src/ResetReminders`](src/ResetReminders)**: after `WolverineSpec.ResetAsync()`, an actor's reminder from the specification before still fires. *Issue: [JasperFx/wolverine#6901](https://github.com/JasperFx/wolverine/issues/6901).*
 
 Each project is a small set of tests. A test that shows a gap **fails today and passes once Wolverine is fixed**. The tests beside it are the comparison.
 
