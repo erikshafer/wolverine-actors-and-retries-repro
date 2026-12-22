@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/OnCommitFailed/OnCommitFailed.csproj" />
+  <Project Path="src/MultipliedRetries/MultipliedRetries.csproj" />
+  <Project Path="src/ShareClockReminders/ShareClockReminders.csproj" />
+  <Project Path="src/ResetReminders/ResetReminders.csproj" />
+</Solution>

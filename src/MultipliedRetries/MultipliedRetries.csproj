@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- One application-wide retry runs the work 9 times, not 3, behind an endpoint that relays. No database. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="WolverineFx.Http" Version="$(WolverineVersion)" />
+  </ItemGroup>
+
+</Project>

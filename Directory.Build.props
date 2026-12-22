@@ -1,0 +1,28 @@
+<Project>
+  <!--
+    The package versions are build properties, so every project in this repo uses the same ones.
+    Override any of them on the command line, for example -p:WolverineVersion=7.4.0. run.ps1 and run.sh pass them for you.
+  -->
+  <PropertyGroup>
+    <WolverineVersion Condition="'$(WolverineVersion)' == ''">7.3.0</WolverineVersion>
+    <MartenVersion Condition="'$(MartenVersion)' == ''">10.5.0</MartenVersion>
+    <BobcatVersion Condition="'$(BobcatVersion)' == ''">1.5.2</BobcatVersion>
+    <TUnitVersion Condition="'$(TUnitVersion)' == ''">1.95.9</TUnitVersion>
+    <TestcontainersVersion Condition="'$(TestcontainersVersion)' == ''">4.17.0</TestcontainersVersion>
+
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <!-- Keeps each set of versions' build apart, so switching versions never reuses a stale build -->
+    <VersionSet>wolverine-$(WolverineVersion)_marten-$(MartenVersion)_bobcat-$(BobcatVersion)_tunit-$(TUnitVersion)</VersionSet>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)artifacts/obj/$(MSBuildProjectName)/$(VersionSet)/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)artifacts/bin/$(MSBuildProjectName)/$(VersionSet)/</BaseOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="TUnit" Version="$(TUnitVersion)" />
+    <PackageReference Include="WolverineFx.RuntimeCompilation" Version="$(WolverineVersion)" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+artifacts/
+local-packages/*
+!local-packages/.gitkeep
+bin/
+obj/
+TestResults/
+.vs/
+.idea/
+*.user

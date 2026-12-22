@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- OnCommitFailed never runs on a saga or an actor. Needs Docker, for PostgreSQL. -->
+  <ItemGroup>
+    <PackageReference Include="WolverineFx.Marten" Version="$(WolverineVersion)" />
+    <PackageReference Include="WolverineFx.Actors" Version="$(WolverineVersion)" />
+    <PackageReference Include="Marten" Version="$(MartenVersion)" />
+    <PackageReference Include="Testcontainers.PostgreSql" Version="$(TestcontainersVersion)" />
+  </ItemGroup>
+
+</Project>

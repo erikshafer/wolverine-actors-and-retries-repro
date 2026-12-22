@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- A slot still fires the reminders it holds in memory after ResetAsync(). Needs Docker, for PostgreSQL. -->
+  <ItemGroup>
+    <PackageReference Include="WolverineFx.Bobcat" Version="$(WolverineVersion)" />
+    <PackageReference Include="WolverineFx.Marten" Version="$(WolverineVersion)" />
+    <PackageReference Include="WolverineFx.Actors" Version="$(WolverineVersion)" />
+    <PackageReference Include="Bobcat" Version="$(BobcatVersion)" />
+    <PackageReference Include="Marten" Version="$(MartenVersion)" />
+    <PackageReference Include="Testcontainers.PostgreSql" Version="$(TestcontainersVersion)" />
+  </ItemGroup>
+
+</Project>
