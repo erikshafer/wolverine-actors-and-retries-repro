@@ -5,7 +5,7 @@
 .EXAMPLE
   ./run.ps1
   ./run.ps1 -Repro OnCommitFailed,MultipliedRetries
-  ./run.ps1 -WolverineVersion 7.4.0
+  ./run.ps1 -WolverineVersion 7.4.0 -MartenVersion 10.6.0
 #>
 param(
     [string[]] $Repro = @('OnCommitFailed', 'MultipliedRetries', 'ShareClockReminders', 'ResetReminders'),

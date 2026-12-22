@@ -3,7 +3,7 @@
 #
 #   ./run.sh
 #   ./run.sh --repro OnCommitFailed,MultipliedRetries
-#   ./run.sh --wolverine 7.4.0
+#   ./run.sh --wolverine 7.4.0 --marten 10.6.0
 set -euo pipefail
 
 repros="OnCommitFailed,MultipliedRetries,ShareClockReminders,ResetReminders"

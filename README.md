@@ -21,22 +21,22 @@ A fifth gap from the same work, Bobcat.TUnit reporting a specification with wron
 ```powershell
 ./run.ps1                                              # all four, on 7.3.0
 ./run.ps1 -Repro OnCommitFailed,MultipliedRetries
-./run.ps1 -WolverineVersion 7.4.0
+./run.ps1 -WolverineVersion 7.4.0 -MartenVersion 10.6.0
 ```
 
 ```bash
 ./run.sh
 ./run.sh --repro OnCommitFailed,MultipliedRetries
-./run.sh --wolverine 7.4.0
+./run.sh --wolverine 7.4.0 --marten 10.6.0
 ```
 
 Each script builds and runs the projects it is asked for, and then prints what to look for. Plain `dotnet` works too: `dotnet test --project src/OnCommitFailed`.
 
-Every package version is one MSBuild property, with its default in [`Directory.Build.props`](Directory.Build.props): `WolverineVersion` (7.3.0), `MartenVersion` (10.5.0), `BobcatVersion` (1.5.2), `TUnitVersion` (1.95.9) and `TestcontainersVersion` (4.17.0). Each set of versions builds into its own folder under `artifacts/`.
+Every package version is one MSBuild property, with its default in [`Directory.Build.props`](Directory.Build.props): `WolverineVersion` (7.3.0), `MartenVersion` (10.5.0), `BobcatVersion` (1.5.2), `TUnitVersion` (1.95.9) and `TestcontainersVersion` (4.17.0). Each set of versions builds into its own folder under `artifacts/`. Wolverine's main branch, and so 7.4, needs Marten 10.6.0 or later.
 
 ## What it prints
 
-Run on 2026-12-22, with SDK 11.0.101 and `postgres:19.0`. "Main" is a build of Wolverine's main branch at [`ee04c0a`](https://github.com/JasperFx/wolverine/commit/ee04c0ac0b82e929a4d2d88caf3de6072dca4600).
+Run on 2026-12-22, with SDK 11.0.101 and `postgres:19.0`. "Main" is a build of Wolverine's main branch at [`81afd16`](https://github.com/JasperFx/wolverine/commit/81afd16300903b99bf25b8514b90e0783a37ea05), with Marten 10.6.0.
 
 | Project | Test | 7.3.0 | Main |
 |---|---|---|---|
@@ -76,6 +76,6 @@ The step returns before the reminder is handled, and the slot's own poll fires i
 
 ## Testing a fix
 
-[`nuget.config`](nuget.config) restores from nuget.org and from `local-packages/`. Pack Wolverine's projects into `local-packages/` with a version of your own, such as `-p:Version=7.4.0-local1`, then pass that version: `./run.ps1 -WolverineVersion 7.4.0-local1`. Use a new version for each attempt, since NuGet does not restore one that it already has in its cache.
+[`nuget.config`](nuget.config) restores from nuget.org and from `local-packages/`. Pack Wolverine's projects into `local-packages/` with a version of your own, such as `-p:Version=7.4.0-local1`, then pass that version: `./run.ps1 -WolverineVersion 7.4.0-local1 -MartenVersion 10.6.0`. Use a new version for each attempt, since NuGet does not restore one that it already has in its cache.
 
 The projects to pack are Wolverine, Wolverine.Analyzers, Wolverine.RuntimeCompilation, Wolverine.RDBMS, Wolverine.Postgresql, Wolverine.Marten, Wolverine.Actors, Wolverine.Http and Wolverine.Bobcat.
